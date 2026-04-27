@@ -1,0 +1,88 @@
+# Stage 5b: short within-keyword hard-negative refine for weak categories
+stage: stage5b
+hypothesis: "Within-keyword hard negatives tighten decision boundaries for still-weak categories."
+
+dataset_path:
+  - "etsy_image_pairs"
+  - "etsy_image_pairs_holdout_1k_batch01"
+  - "etsy_image_pairs_holdout_1k_batch02"
+  - "etsy_image_pairs_holdout_1k_batch03"
+  - "etsy_image_pairs_holdout_1k_batch04"
+  - "etsy_image_pairs_holdout_1k_batch05"
+  - "etsy_image_pairs_holdout_1k_batch06"
+  - "etsy_image_pairs_holdout_1k_batch07"
+  - "etsy_image_pairs_holdout_1k_batch08"
+train_ratio: 0.9
+val_ratio: 0.05
+test_ratio: 0.05
+split_seed: 42
+
+model_name: "facebook/dinov2-small"
+image_size: 224
+
+freeze_backbone: true
+unfreeze_last_n_blocks: 0
+use_lora: true
+lora_r: 8
+lora_alpha: 16
+lora_dropout: 0.05
+lora_target_modules: ["query", "key", "value"]
+
+head_hidden: 512
+head_out: 256
+
+use_hard_negatives: true
+hard_negatives_k: 2
+same_keyword_mining: true
+mine_split: "train"
+mine_checkpoint: ""
+
+epochs: 3
+batch_size: 32
+learning_rate: 2.5e-5
+weight_decay: 0.05
+warmup_epochs: 0
+temperature: 0.07
+
+category_weighting: true
+weak_keyword_weight: 4.0
+weak_keywords:
+  - "vintage postcard lot"
+  - "leather wallet"
+  - "vintage map"
+  - "soy candle"
+  - "silk scarf"
+  - "wooden spoon"
+  - "sterling silver ring"
+  - "wall art print"
+  - "linen throw"
+  - "pressed flower"
+  - "ceramic mug"
+filter_keywords:
+  - "vintage postcard lot"
+  - "leather wallet"
+  - "vintage map"
+  - "soy candle"
+  - "silk scarf"
+  - "wooden spoon"
+  - "sterling silver ring"
+  - "wall art print"
+  - "linen throw"
+  - "pressed flower"
+  - "ceramic mug"
+
+early_stop_patience: 2
+early_stop_metric: val_r1
+
+extra_eval_datasets:
+  - name: "batch09"
+    path: "etsy_image_pairs_holdout_1k_batch09"
+extra_eval_per_keyword: true
+
+eval_batch_size: 64
+num_workers: 0
+
+device: null
+mixed_precision: false
+
+init_checkpoint: ""

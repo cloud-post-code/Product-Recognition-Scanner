@@ -1,0 +1,62 @@
+Excluded 10000 listing_ids from 'etsy_image_pairs' (10000 newly added to seen_ids; total 10000).
+Collecting pairs:   0%|          | 0/1000 [00:00<?, ?pair/s]Collecting pairs:   0%|          | 1/1000 [00:09<2:30:21,  9.03s/pair]Collecting pairs:   3%|▎         | 30/1000 [00:17<08:01,  2.01pair/s] Collecting pairs:   4%|▍         | 45/1000 [00:31<10:48,  1.47pair/s]
+Saving the dataset (0/1 shards):   0%|          | 0/100 [00:00<?, ? examples/s][A
+Saving the dataset (1/1 shards): 100%|██████████| 100/100 [00:00<00:00, 4661.79 examples/s][ASaving the dataset (1/1 shards): 100%|██████████| 100/100 [00:00<00:00, 4636.02 examples/s]
+                                                                     Collecting pairs:  10%|█         | 100/1000 [00:39<10:10,  1.47pair/s]Collecting pairs:  10%|█         | 101/1000 [00:39<04:38,  3.23pair/s]Collecting pairs:  13%|█▎        | 130/1000 [00:51<04:55,  2.95pair/s]Collecting pairs:  19%|█▉        | 193/1000 [01:00<03:12,  4.19pair/s]Checkpoint: saved 100 pairs to 'etsy_image_pairs_holdout_1k'
+
+Saving the dataset (0/1 shards):   0%|          | 0/200 [00:00<?, ? examples/s][A
+Saving the dataset (1/1 shards): 100%|██████████| 200/200 [00:00<00:00, 2225.02 examples/s][ASaving the dataset (1/1 shards): 100%|██████████| 200/200 [00:00<00:00, 2222.74 examples/s]
+                                                                      Collecting pairs:  20%|██        | 200/1000 [01:07<03:10,  4.19pair/s]Collecting pairs:  20%|██        | 201/1000 [01:07<04:00,  3.32pair/s]Collecting pairs:  22%|██▏       | 221/1000 [01:19<04:50,  2.68pair/s]Collecting pairs:  27%|██▋       | 268/1000 [01:27<03:23,  3.60pair/s]Collecting pairs:  29%|██▊       | 286/1000 [01:38<04:09,  2.87pair/s]Checkpoint: saved 200 pairs to 'etsy_image_pairs_holdout_1k'
+
+Saving the dataset (0/1 shards):   0%|          | 0/300 [00:00<?, ? examples/s][A
+Saving the dataset (0/1 shards): 100%|██████████| 300/300 [00:00<00:00, 2027.90 examples/s][A
+Saving the dataset (1/1 shards): 100%|██████████| 300/300 [00:00<00:00, 2027.90 examples/s][ASaving the dataset (1/1 shards): 100%|██████████| 300/300 [00:00<00:00, 2022.94 examples/s]
+                                                                      Collecting pairs:  30%|███       | 300/1000 [01:47<04:04,  2.87pair/s]Collecting pairs:  30%|███       | 301/1000 [01:47<04:34,  2.55pair/s]Collecting pairs:  34%|███▍      | 340/1000 [01:59<03:55,  2.80pair/s]Collecting pairs:  38%|███▊      | 384/1000 [02:10<03:13,  3.18pair/s]Checkpoint: saved 300 pairs to 'etsy_image_pairs_holdout_1k'
+
+Saving the dataset (0/1 shards):   0%|          | 0/400 [00:00<?, ? examples/s][A
+Saving the dataset (0/1 shards): 100%|██████████| 400/400 [00:00<00:00, 2168.11 examples/s][A
+Saving the dataset (1/1 shards): 100%|██████████| 400/400 [00:00<00:00, 2168.11 examples/s][ASaving the dataset (1/1 shards): 100%|██████████| 400/400 [00:00<00:00, 2164.27 examples/s]
+                                                                      Collecting pairs:  40%|████      | 400/1000 [02:19<03:08,  3.18pair/s]Collecting pairs:  40%|████      | 401/1000 [02:19<03:31,  2.84pair/s]Collecting pairs:  40%|████      | 405/1000 [02:29<04:37,  2.14pair/s]Collecting pairs:  44%|████▎     | 436/1000 [02:43<04:20,  2.17pair/s]Checkpoint: saved 400 pairs to 'etsy_image_pairs_holdout_1k'
+
+Saving the dataset (0/1 shards):   0%|          | 0/500 [00:00<?, ? examples/s][A
+Saving the dataset (0/1 shards): 100%|██████████| 500/500 [00:00<00:00, 2143.42 examples/s][A
+Saving the dataset (1/1 shards): 100%|██████████| 500/500 [00:00<00:00, 2143.42 examples/s][ASaving the dataset (1/1 shards): 100%|██████████| 500/500 [00:00<00:00, 2140.22 examples/s]
+                                                                      Collecting pairs:  50%|█████     | 500/1000 [02:50<03:50,  2.17pair/s]Collecting pairs:  50%|█████     | 501/1000 [02:50<02:17,  3.64pair/s]Collecting pairs:  50%|█████     | 502/1000 [03:04<03:37,  2.29pair/s]Collecting pairs:  57%|█████▋    | 567/1000 [03:19<02:23,  3.02pair/s]Checkpoint: saved 500 pairs to 'etsy_image_pairs_holdout_1k'
+
+Saving the dataset (0/1 shards):   0%|          | 0/600 [00:00<?, ? examples/s][A
+Saving the dataset (0/1 shards): 100%|██████████| 600/600 [00:00<00:00, 1491.92 examples/s][A
+Saving the dataset (1/1 shards): 100%|██████████| 600/600 [00:00<00:00, 1491.92 examples/s][ASaving the dataset (1/1 shards): 100%|██████████| 600/600 [00:00<00:00, 1490.40 examples/s]
+                                                                      Collecting pairs:  60%|██████    | 600/1000 [03:28<02:12,  3.02pair/s]Collecting pairs:  60%|██████    | 601/1000 [03:28<02:02,  3.26pair/s]Collecting pairs:  63%|██████▎   | 633/1000 [03:38<01:53,  3.24pair/s]Collecting pairs:  68%|██████▊   | 685/1000 [03:48<01:23,  3.77pair/s]Checkpoint: saved 600 pairs to 'etsy_image_pairs_holdout_1k'
+
+Saving the dataset (0/2 shards):   0%|          | 0/700 [00:00<?, ? examples/s][A
+Saving the dataset (0/2 shards):  50%|█████     | 350/700 [00:00<00:00, 1626.09 examples/s][A
+Saving the dataset (1/2 shards):  50%|█████     | 350/700 [00:00<00:00, 1626.09 examples/s][A
+Saving the dataset (1/2 shards): 100%|██████████| 700/700 [00:00<00:00, 2086.13 examples/s][A
+Saving the dataset (2/2 shards): 100%|██████████| 700/700 [00:00<00:00, 2086.13 examples/s][ASaving the dataset (2/2 shards): 100%|██████████| 700/700 [00:00<00:00, 1999.18 examples/s]
+                                                                      Collecting pairs:  70%|███████   | 700/1000 [03:57<01:19,  3.77pair/s]Collecting pairs:  70%|███████   | 701/1000 [03:57<01:32,  3.23pair/s]Collecting pairs:  73%|███████▎  | 730/1000 [04:06<01:23,  3.23pair/s]Collecting pairs:  77%|███████▋  | 769/1000 [04:17<01:09,  3.34pair/s]Checkpoint: saved 700 pairs to 'etsy_image_pairs_holdout_1k'
+
+Saving the dataset (0/2 shards):   0%|          | 0/800 [00:00<?, ? examples/s][A
+Saving the dataset (0/2 shards):  50%|█████     | 400/800 [00:00<00:00, 1757.39 examples/s][A
+Saving the dataset (1/2 shards):  50%|█████     | 400/800 [00:00<00:00, 1757.39 examples/s][A
+Saving the dataset (1/2 shards): 100%|██████████| 800/800 [00:00<00:00, 2101.05 examples/s][A
+Saving the dataset (2/2 shards): 100%|██████████| 800/800 [00:00<00:00, 2101.05 examples/s][ASaving the dataset (2/2 shards): 100%|██████████| 800/800 [00:00<00:00, 2039.17 examples/s]
+                                                                      Collecting pairs:  80%|████████  | 800/1000 [04:26<00:59,  3.34pair/s]Collecting pairs:  80%|████████  | 801/1000 [04:26<00:57,  3.43pair/s]Collecting pairs:  82%|████████▏ | 816/1000 [04:39<01:11,  2.58pair/s]Collecting pairs:  87%|████████▋ | 870/1000 [04:51<00:40,  3.18pair/s]Checkpoint: saved 800 pairs to 'etsy_image_pairs_holdout_1k'
+
+Saving the dataset (0/2 shards):   0%|          | 0/900 [00:00<?, ? examples/s][A
+Saving the dataset (0/2 shards):  50%|█████     | 450/900 [00:00<00:00, 1598.39 examples/s][A
+Saving the dataset (1/2 shards):  50%|█████     | 450/900 [00:00<00:00, 1598.39 examples/s][A
+Saving the dataset (1/2 shards): 100%|██████████| 900/900 [00:00<00:00, 1862.42 examples/s][A
+Saving the dataset (2/2 shards): 100%|██████████| 900/900 [00:00<00:00, 1862.42 examples/s][ASaving the dataset (2/2 shards): 100%|██████████| 900/900 [00:00<00:00, 1815.25 examples/s]
+                                                                      Collecting pairs:  90%|█████████ | 900/1000 [04:59<00:31,  3.18pair/s]Collecting pairs:  90%|█████████ | 901/1000 [04:59<00:29,  3.32pair/s]Collecting pairs:  92%|█████████▏| 923/1000 [05:11<00:27,  2.84pair/s]Collecting pairs:  98%|█████████▊| 977/1000 [05:21<00:06,  3.57pair/s]Checkpoint: saved 900 pairs to 'etsy_image_pairs_holdout_1k'
+
+Saving the dataset (0/2 shards):   0%|          | 0/1000 [00:00<?, ? examples/s][A
+Saving the dataset (0/2 shards):  50%|█████     | 500/1000 [00:00<00:00, 2224.22 examples/s][A
+Saving the dataset (1/2 shards):  50%|█████     | 500/1000 [00:00<00:00, 2224.22 examples/s][A
+Saving the dataset (1/2 shards): 100%|██████████| 1000/1000 [00:00<00:00, 2194.14 examples/s][A
+Saving the dataset (2/2 shards): 100%|██████████| 1000/1000 [00:00<00:00, 2194.14 examples/s][ASaving the dataset (2/2 shards): 100%|██████████| 1000/1000 [00:00<00:00, 2183.68 examples/s]
+                                                                      Collecting pairs: 100%|██████████| 1000/1000 [05:29<00:00,  3.57pair/s]Collecting pairs: 100%|██████████| 1000/1000 [05:29<00:00,  3.03pair/s]
+Checkpoint: saved 1000 pairs to 'etsy_image_pairs_holdout_1k'
+Creating CSV from Arrow format:   0%|          | 0/1 [00:00<?, ?ba/s]Creating CSV from Arrow format: 100%|██████████| 1/1 [00:00<00:00, 15.78ba/s]
+Creating json from Arrow format:   0%|          | 0/1 [00:00<?, ?ba/s]Creating json from Arrow format: 100%|██████████| 1/1 [00:00<00:00, 129.59ba/s]
+Target reached: 1000 pairs. See build_status.json in 'etsy_image_pairs_holdout_1k'
+Saved dataset with 1000 rows to 'etsy_image_pairs_holdout_1k'

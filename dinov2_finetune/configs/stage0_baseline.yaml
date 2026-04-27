@@ -1,0 +1,26 @@
+# Stage 0: frozen backbone, eval only (no training)
+stage: stage0
+hypothesis: "Out-of-the-box DINOv2 is already a non-trivial dedup embedding model."
+
+dataset_path: "etsy_image_pairs"
+train_ratio: 0.8
+val_ratio: 0.1
+test_ratio: 0.1
+split_seed: 42
+
+model_name: "facebook/dinov2-small"
+image_size: 224
+
+# backbone
+freeze_backbone: true
+unfreeze_last_n_blocks: 0
+use_lora: false
+
+# head (unused in stage0 eval, but dim must match checkpoint schema if loading)
+head_hidden: 512
+head_out: 256
+
+# eval
+eval_batch_size: 64
+
+device: null  # auto: cuda > mps > cpu

@@ -1,0 +1,27 @@
+# Local datasets (Hugging Face Arrow trees); keep small tabular exports
+/data/*
+!/data/exports/
+!/data/exports/**
+
+# Checkpoints and run traces (large)
+/results/runs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.egg-info/
+.pytest_cache/
+
+# Cursor local state
+.cursor/
+
+# Separate app; already has its own repo (github.com/cloud-post-code/Barcodeless)
+Barcodeless/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

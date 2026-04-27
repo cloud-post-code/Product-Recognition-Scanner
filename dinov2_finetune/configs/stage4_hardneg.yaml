@@ -1,0 +1,48 @@
+# Stage 4: mine hard negatives, retrain (shorter schedule, LR / 2)
+stage: stage4
+hypothesis: "Hard negatives sharpen the decision boundary vs easy in-batch negatives."
+
+dataset_path: "etsy_image_pairs"
+train_ratio: 0.8
+val_ratio: 0.1
+test_ratio: 0.1
+split_seed: 42
+
+model_name: "facebook/dinov2-small"
+image_size: 224
+
+freeze_backbone: true
+unfreeze_last_n_blocks: 0
+use_lora: true
+lora_r: 8
+lora_alpha: 16
+lora_dropout: 0.05
+lora_target_modules: ["query", "key", "value"]
+
+head_hidden: 512
+head_out: 256
+
+epochs: 5
+batch_size: 32
+learning_rate: 1.0e-4   # lower when continuing from stage3 LoRA
+weight_decay: 0.05
+warmup_epochs: 0
+temperature: 0.07
+
+hard_negatives_k: 4
+mine_split: "train"     # mine on train embeddings
+mine_checkpoint: null   # path to .pt used for mining; null = same as init_checkpoint
+
+optimizer: adamw
+# Stage 4 val can fluctuate after the first epoch; 3 avoids stopping before any epoch logs on noisy runs.
+early_stop_patience: 3
+early_stop_metric: val_r1
+
+eval_batch_size: 64
+num_workers: 0
+
+device: null
+mixed_precision: false
+
+# required: checkpoint from stage1 or stage3 to warm-start + mine
+init_checkpoint: "dinov2_finetune/runs/20260420_052904__stage3/checkpoint.pt"
