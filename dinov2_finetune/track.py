@@ -1,4 +1,4 @@
-"""JSONL run logs and append-only results/EXPERIMENTS.md."""
+"""JSONL run logs under models/_runs/; human-curated experiment narrative is in README.md."""
 
 from __future__ import annotations
 
@@ -174,31 +174,12 @@ def append_experiments_md(
     conclusion: str,
     next_step: str,
 ) -> None:
-    path = project_root() / "results" / "EXPERIMENTS.md"
-    block = f"""
-
-## {title}
-
-**Hypothesis:** {hypothesis}
-
-**Config:** {config_summary}
-
-**Results:**
-
-{result_table}
-
-**Conclusion:** {conclusion}
-
-**Next step:** {next_step}
-
----
-"""
-    with open(path, "a", encoding="utf-8") as f:
-        f.write(block)
+    """No longer appends to a file. Add new results to README.md manually; JSONL is the machine log."""
+    return
 
 
 def make_run_dir(stage: str) -> Path:
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    p = project_root() / "results" / "runs" / f"{ts}__{stage}"
+    p = project_root() / "models" / "_runs" / f"{ts}__{stage}"
     p.mkdir(parents=True, exist_ok=True)
     return p

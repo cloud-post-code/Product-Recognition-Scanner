@@ -3,15 +3,15 @@ stage: stage5b
 hypothesis: "Within-keyword hard negatives tighten decision boundaries for still-weak categories."
 
 dataset_path:
-  - "etsy_image_pairs"
-  - "etsy_image_pairs_holdout_1k_batch01"
-  - "etsy_image_pairs_holdout_1k_batch02"
-  - "etsy_image_pairs_holdout_1k_batch03"
-  - "etsy_image_pairs_holdout_1k_batch04"
-  - "etsy_image_pairs_holdout_1k_batch05"
-  - "etsy_image_pairs_holdout_1k_batch06"
-  - "etsy_image_pairs_holdout_1k_batch07"
-  - "etsy_image_pairs_holdout_1k_batch08"
+  - "data/datasets/etsy_image_pairs"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch01"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch02"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch03"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch04"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch05"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch06"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch07"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch08"
 train_ratio: 0.9
 val_ratio: 0.05
 test_ratio: 0.05
@@ -76,7 +76,7 @@ early_stop_metric: val_r1
 
 extra_eval_datasets:
   - name: "batch09"
-    path: "etsy_image_pairs_holdout_1k_batch09"
+    path: "data/datasets/etsy_image_pairs_holdout_1k_batch09"
 extra_eval_per_keyword: true
 
 eval_batch_size: 64

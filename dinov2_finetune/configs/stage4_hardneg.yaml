@@ -2,7 +2,7 @@
 stage: stage4
 hypothesis: "Hard negatives sharpen the decision boundary vs easy in-batch negatives."
 
-dataset_path: "etsy_image_pairs"
+dataset_path: "data/datasets/etsy_image_pairs"
 train_ratio: 0.8
 val_ratio: 0.1
 test_ratio: 0.1
@@ -45,4 +45,4 @@ device: null
 mixed_precision: false
 
 # required: checkpoint from stage1 or stage3 to warm-start + mine
-init_checkpoint: "dinov2_finetune/runs/20260420_052904__stage3/checkpoint.pt"
+init_checkpoint: "models/stage3_lora/checkpoint.pt"

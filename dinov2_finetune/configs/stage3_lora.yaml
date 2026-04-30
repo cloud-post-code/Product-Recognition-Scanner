@@ -2,7 +2,7 @@
 stage: stage3
 hypothesis: "Low-rank adapters adapt the full backbone efficiently (<1% params), suitable for MPS."
 
-dataset_path: "etsy_image_pairs"
+dataset_path: "data/datasets/etsy_image_pairs"
 train_ratio: 0.8
 val_ratio: 0.1
 test_ratio: 0.1
@@ -39,4 +39,4 @@ num_workers: 0
 device: null
 mixed_precision: false
 
-init_checkpoint: "dinov2_finetune/runs/20260420_040104__stage2/checkpoint.pt"
+init_checkpoint: "models/stage2_partial/checkpoint.pt"

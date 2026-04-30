@@ -2,7 +2,7 @@
 stage: stage0
 hypothesis: "Out-of-the-box DINOv2 is already a non-trivial dedup embedding model."
 
-dataset_path: "etsy_image_pairs"
+dataset_path: "data/datasets/etsy_image_pairs"
 train_ratio: 0.8
 val_ratio: 0.1
 test_ratio: 0.1

@@ -3,15 +3,15 @@ stage: stage5
 hypothesis: "Adding 8K disjoint pairs and oversampling weak keyword_seeds lifts weak categories without hurting strong ones."
 
 dataset_path:
-  - "etsy_image_pairs"
-  - "etsy_image_pairs_holdout_1k_batch01"
-  - "etsy_image_pairs_holdout_1k_batch02"
-  - "etsy_image_pairs_holdout_1k_batch03"
-  - "etsy_image_pairs_holdout_1k_batch04"
-  - "etsy_image_pairs_holdout_1k_batch05"
-  - "etsy_image_pairs_holdout_1k_batch06"
-  - "etsy_image_pairs_holdout_1k_batch07"
-  - "etsy_image_pairs_holdout_1k_batch08"
+  - "data/datasets/etsy_image_pairs"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch01"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch02"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch03"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch04"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch05"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch06"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch07"
+  - "data/datasets/etsy_image_pairs_holdout_1k_batch08"
 train_ratio: 0.9
 val_ratio: 0.05
 test_ratio: 0.05
@@ -34,7 +34,7 @@ head_out: 256
 use_hard_negatives: true
 hard_negatives_k: 2
 mine_split: "train"
-mine_checkpoint: "dinov2_finetune/runs/20260422_021232__stage4/checkpoint.pt"
+mine_checkpoint: "models/stage4_hardneg/checkpoint.pt"
 
 epochs: 6
 batch_size: 32
@@ -63,7 +63,7 @@ early_stop_metric: val_r1
 
 extra_eval_datasets:
   - name: "batch09"
-    path: "etsy_image_pairs_holdout_1k_batch09"
+    path: "data/datasets/etsy_image_pairs_holdout_1k_batch09"
 extra_eval_per_keyword: true
 
 eval_batch_size: 64
@@ -72,4 +72,4 @@ num_workers: 0
 device: null
 mixed_precision: false
 
-init_checkpoint: "dinov2_finetune/runs/20260422_021232__stage4/checkpoint.pt"
+init_checkpoint: "models/stage4_hardneg/checkpoint.pt"

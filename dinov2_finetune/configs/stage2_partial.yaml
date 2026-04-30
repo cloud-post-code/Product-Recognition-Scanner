@@ -2,7 +2,7 @@
 stage: stage2
 hypothesis: "Adapting the last attention blocks captures Etsy-specific texture and material cues."
 
-dataset_path: "etsy_image_pairs"
+dataset_path: "data/datasets/etsy_image_pairs"
 train_ratio: 0.8
 val_ratio: 0.1
 test_ratio: 0.1
@@ -37,4 +37,4 @@ device: null
 mixed_precision: false
 
 # warm-start from Stage 1 projection-head run
-init_checkpoint: "dinov2_finetune/runs/20260420_025919__stage1/checkpoint.pt"
+init_checkpoint: "models/stage1_probe/checkpoint.pt"

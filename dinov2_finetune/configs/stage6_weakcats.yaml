@@ -1,0 +1,79 @@
+# Stage 6: 5K weak-category fine-tune from Stage 4
+stage: stage6
+hypothesis: "Adding 5K disjoint pairs from 22 small/low-texture/weak-cue seeds with within-keyword hard negatives lifts the weakest categories without hurting strong ones."
+
+dataset_path: "data/datasets/etsy_image_pairs_weakcats_5k"
+train_ratio: 0.9
+val_ratio: 0.05
+test_ratio: 0.05
+split_seed: 42
+
+model_name: "facebook/dinov2-small"
+image_size: 224
+
+freeze_backbone: true
+unfreeze_last_n_blocks: 0
+use_lora: true
+lora_r: 8
+lora_alpha: 16
+lora_dropout: 0.05
+lora_target_modules: ["query", "key", "value"]
+
+head_hidden: 512
+head_out: 256
+
+use_hard_negatives: true
+hard_negatives_k: 2
+same_keyword_mining: true
+mine_split: "train"
+mine_checkpoint: "models/stage4_hardneg/checkpoint.pt"
+
+epochs: 5
+batch_size: 32
+learning_rate: 5.0e-5
+weight_decay: 0.05
+warmup_epochs: 1
+temperature: 0.07
+
+category_weighting: false
+filter_keywords:
+  - "ceramic mug"
+  - "linen throw"
+  - "vintage brooch"
+  - "soy candle"
+  - "sterling silver ring"
+  - "handmade pottery"
+  - "wooden spoon"
+  - "leather wallet"
+  - "glass pendant"
+  - "knit scarf"
+  - "beaded necklace"
+  - "clay earrings"
+  - "silk scarf"
+  - "terracotta planter"
+  - "resin coaster"
+  - "felt ornament"
+  - "concrete planter"
+  - "hand carved bowl"
+  - "pressed flower"
+  - "vintage postcard lot"
+  - "artisan soap"
+  - "brass candlestick"
+
+early_stop_patience: 3
+early_stop_metric: val_r1
+
+extra_eval_datasets:
+  - name: "holdout_1k"
+    path: "data/datasets/etsy_image_pairs_holdout_1k"
+  - name: "batch09"
+    path: "data/datasets/etsy_image_pairs_holdout_1k_batch09"
+extra_eval_per_keyword: true
+
+eval_batch_size: 64
+num_workers: 0
+
+device: null
+mixed_precision: false
+
+init_checkpoint: "models/stage4_hardneg/checkpoint.pt"

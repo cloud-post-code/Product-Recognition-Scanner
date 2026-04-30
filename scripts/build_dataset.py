@@ -20,6 +20,7 @@ Optional:
   ETSY_MAX_IMAGE_SIDE - if set (e.g. 384), resize images with thumbnail after download (smaller Arrow files)
   ETSY_EXCLUDE_DATASET_DIR - if set, load HF dataset(s) and treat all listing_ids as already seen (comma- or semicolon-separated paths for multiple disjoint sources)
   ETSY_BALANCED_KEYWORDS - if 1, round-robin keyword seeds (each seed gets a page before any repeats); default 0 = random shuffle
+  ETSY_KEYWORD_SUBSET - optional comma/semicolon-separated subset of KEYWORD_SEEDS to sample from
 """
 
 from __future__ import annotations
@@ -220,6 +221,21 @@ def parse_download_workers() -> int:
     return max(2, min(128, w))
 
 
+def parse_keyword_subset() -> list[str]:
+    raw = os.environ.get("ETSY_KEYWORD_SUBSET", "").strip()
+    if not raw:
+        return list(KEYWORD_SEEDS)
+    parts = [p.strip() for p in raw.replace(";", ",").split(",") if p.strip()]
+    valid = [p for p in parts if p in KEYWORD_SEEDS]
+    if not valid:
+        print(
+            "ETSY_KEYWORD_SUBSET had no valid seeds; using full KEYWORD_SEEDS.",
+            file=sys.stderr,
+        )
+        return list(KEYWORD_SEEDS)
+    return valid
+
+
 def image_url_for_img(img: dict[str, Any], preferred_variant: str) -> Optional[str]:
     """Prefer ETSY_IMAGE_VARIANT URL, then fall back to other sizes."""
     primary_key = VARIANT_KEY.get(preferred_variant, VARIANT_KEY["570"])
@@ -366,7 +382,8 @@ def enrich_listings_with_images(
 def build_keyword_offset_queue(rng: random.Random) -> list[tuple[str, int]]:
     """Random keyword + offset pairs; plan-style offsets in [0, 900] plus deeper pages."""
     pairs: list[tuple[str, int]] = []
-    for kw in KEYWORD_SEEDS:
+    keywords = parse_keyword_subset()
+    for kw in keywords:
         pairs.append((kw, rng.randint(0, 900)))
         pairs.append((kw, rng.randint(0, 4900)))
         pairs.append((kw, rng.randint(900, 8900)))
@@ -377,14 +394,15 @@ def build_keyword_offset_queue(rng: random.Random) -> list[tuple[str, int]]:
 def build_balanced_keyword_offset_queue(rng: random.Random) -> list[tuple[str, int]]:
     """Round-robin over KEYWORD_SEEDS: each seed gets one (keyword, offset) before any seed repeats."""
     pairs: list[tuple[str, int]] = []
+    keywords = parse_keyword_subset()
     for _ in range(3):
-        for kw in KEYWORD_SEEDS:
+        for kw in keywords:
             pairs.append((kw, rng.randint(0, 900)))
     for _ in range(3):
-        for kw in KEYWORD_SEEDS:
+        for kw in keywords:
             pairs.append((kw, rng.randint(0, 4900)))
     for _ in range(3):
-        for kw in KEYWORD_SEEDS:
+        for kw in keywords:
             pairs.append((kw, rng.randint(900, 8900)))
     return pairs
 

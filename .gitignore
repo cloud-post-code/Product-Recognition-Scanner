@@ -3,8 +3,8 @@
 !/data/exports/
 !/data/exports/**
 
-# Checkpoints and run traces (large)
-/results/runs/
+# New training runs (timestamped); canonical stage weights are in models/stage*_*/
+/models/_runs/
 
 # Python
 __pycache__/
@@ -14,12 +14,6 @@ venv/
 .env
 *.egg-info/
 .pytest_cache/
-
-# Cursor local state
-.cursor/
-
-# Separate app; already has its own repo (github.com/cloud-post-code/Barcodeless)
-Barcodeless/
 
 # OS / editor
 .DS_Store

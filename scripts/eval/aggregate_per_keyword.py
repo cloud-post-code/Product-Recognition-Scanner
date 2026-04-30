@@ -61,7 +61,7 @@ def main() -> None:
     parser.add_argument(
         "--logs-dir",
         type=Path,
-        default=Path("results/holdout_batch_evals"),
+        default=Path("logs/holdout_batch_evals"),
         help="Directory with batchNN.log files",
     )
     parser.add_argument(
@@ -77,7 +77,7 @@ def main() -> None:
     parser.add_argument(
         "--json-out",
         type=Path,
-        default=Path("results/holdout_batch_evals/aggregate_per_keyword.json"),
+        default=Path("logs/holdout_batch_evals/aggregate_per_keyword.json"),
     )
     args = parser.parse_args()
 
