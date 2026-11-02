@@ -1,4 +1,6 @@
-# Etsy duplicate detection — DINOv2 fine-tuning
+# Product Recognition Scanner
+
+Duplicate-listing detection for marketplace product photos, built by fine-tuning a vision transformer for image retrieval. Baseline frozen DINOv2 reaches R@1 0.746 on held-out Etsy listings; the staged pipeline below (projection head, partial unfreeze, LoRA, hard-negative mining) raises it to 0.836.
 
 This repo fine-tunes **DINOv2** (`facebook/dinov2-small`, ViT-S/14) on paired Etsy listing images so two photos of the **same** listing map nearby and different listings map farther apart. Metrics: retrieval **R@1 / R@5 / R@10**, **MRR**, **ROC-AUC** on a held-out split by `listing_id`.
 
@@ -181,3 +183,7 @@ flowchart LR
 Hypotheses, per-stage metrics, holdout tables, and **next steps** are documented in **[EXPERIMENTS.md](EXPERIMENTS.md)**. Treat that file as the continuously updated record whenever you finish training runs or evaluations.
 
 Machine-readable traces remain `models/<stage>/run.jsonl` (canonical checkpoints) or `models/_runs/<timestamp>__<stage>/run.jsonl` (ad-hoc runs).
+
+## License
+
+MIT
